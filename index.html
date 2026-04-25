@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 5 Years of Knowing Each Other</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 220, 235, 0.95), transparent 35%),
+        radial-gradient(circle at top right, rgba(225, 205, 255, 0.85), transparent 32%),
+        linear-gradient(180deg, #fff8fc 0%, #fcf4ff 50%, #fff2f7 100%);
+      position: relative;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10vh;
+      width: 18px;
+      height: 26px;
+      background: linear-gradient(180deg, #ff9ab5 0%, #f06a8b 60%, #d84d70 100%);
+      border-radius: 70% 0 70% 0;
+      opacity: 0.82;
+      box-shadow: 0 4px 10px rgba(216, 77, 112, 0.18);
+      animation: fall linear infinite;
+    }
+
+    .petal::before {
+      content: "";
+      position: absolute;
+      inset: 2px 4px 7px 3px;
+      border-radius: 70% 0 70% 0;
+      background: rgba(255,255,255,0.22);
+      transform: rotate(8deg);
+    }
+
+    @keyframes fall {
+      from { transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.85); }
+      to { transform: translate3d(var(--drift), 115vh, 0) rotate(540deg) scale(1.08); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 780px);
+      padding: clamp(24px, 4vw, 52px);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(181, 126, 220, 0.18);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(165, 114, 205, 0.18);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.05;
+      color: #b57edc;
+      font-weight: 800;
+      text-shadow: 0 4px 18px rgba(181, 126, 220, 0.16);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: #8d6f99;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      max-width: 36ch;
+      margin: 0 auto 28px;
+    }
+
+    .image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px auto 0;
+      animation: float 4.2s ease-in-out infinite;
+    }
+
+    .image-wrap img {
+      width: min(100%, 430px);
+      height: auto;
+      display: block;
+      border-radius: 26px;
+      filter: drop-shadow(0 16px 30px rgba(120, 72, 145, 0.18));
+    }
+
+    .note {
+      margin-top: 22px;
+      color: #8f5bb2;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 520px) {
+      .petal { width: 14px; height: 20px; }
+      .card { border-radius: 24px; padding: 22px 16px 26px; }
+      .image-wrap img { border-radius: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal, .image-wrap { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" aria-hidden="true"></div>
+
+  <main class="card">
+    <h1><strong>Happy 5 year of knowing each other Prabha💜</strong></h1>
+    <p class="subtitle">From the first day to this fifth year, you have been my constant, my comfort, and my favourite adventure.</p>
+
+    <div class="image-wrap">
+      <img
+        src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/946dac07-bf10-4a9f-a539-fb468286c0a0.png"
+        alt="A more realistic boy and girl hugging each other"
+        width="430"
+        height="430"
+        loading="lazy"
+      />
+    </div>
+
+    <p class="note">A small effort and full of love.</p>
+  </main>
+
+  <script>
+    const petalsWrap = document.querySelector('.petals');
+    for (let i = 0; i < 28; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${7 + Math.random() * 8}s`;
+      petal.style.animationDelay = `${-Math.random() * 12}s`;
+      petal.style.setProperty('--drift', `${-100 + Math.random() * 200}px`);
+      petal.style.opacity = `${0.45 + Math.random() * 0.45}`;
+      petal.style.transform = `scale(${0.7 + Math.random() * 0.7}) rotate(${Math.random() * 360}deg)`;
+      petalsWrap.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
